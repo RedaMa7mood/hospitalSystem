@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Appointments — Hospital MS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-brand"><span class="brand-icon">🏥</span><span class="brand-name">HospitalMS</span></div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item"><span class="nav-icon">📊</span><span class="nav-label">Dashboard</span></a>
+      <a href="patients.html" class="nav-item"><span class="nav-icon">👥</span><span class="nav-label">Patients</span></a>
+      <a href="doctors.html" class="nav-item"><span class="nav-icon">🩺</span><span class="nav-label">Doctors</span></a>
+      <a href="appointments.html" class="nav-item active"><span class="nav-icon">📅</span><span class="nav-label">Appointments</span></a>
+      <a href="billing.html" class="nav-item"><span class="nav-icon">💳</span><span class="nav-label">Billing</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info" id="sidebar-user"></div>
+      <button class="btn btn-outline btn-sm" id="logout-btn">Sign Out</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="page-header">
+      <div>
+        <h1 class="page-title">Appointments</h1>
+        <p class="page-subtitle">Schedule and manage patient appointments</p>
+      </div>
+      <button class="btn btn-primary" id="book-appt-btn">+ Book Appointment</button>
+    </header>
+
+    <!-- Filter bar -->
+    <div class="filter-bar">
+      <select id="filter-status" class="filter-select">
+        <option value="">All Statuses</option>
+        <option value="scheduled">Scheduled</option>
+        <option value="completed">Completed</option>
+        <option value="cancelled">Cancelled</option>
+      </select>
+    </div>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th><th>Patient</th><th>Doctor</th><th>Specialization</th>
+              <th>Date</th><th>Time</th><th>Reason</th><th>Status</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="appointments-tbody">
+            <tr><td colspan="9" class="loading-cell">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Book Appointment Modal -->
+  <div class="modal-overlay hidden" id="appt-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Book Appointment</h3>
+        <button class="modal-close" id="close-appt-modal">✕</button>
+      </div>
+      <form id="appt-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Patient *</label>
+            <select id="a-patient" required><option value="">— Select Patient —</option></select>
+          </div>
+          <div class="form-group">
+            <label>Doctor *</label>
+            <select id="a-doctor" required><option value="">— Select Doctor —</option></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Date *</label><input type="date" id="a-date" required /></div>
+          <div class="form-group"><label>Time *</label><input type="time" id="a-time" required /></div>
+        </div>
+        <div class="form-group"><label>Reason</label><textarea id="a-reason" rows="2" placeholder="Brief reason for visit"></textarea></div>
+        <div class="form-group"><label>Notes</label><textarea id="a-notes" rows="2" placeholder="Additional notes…"></textarea></div>
+        <div id="appt-form-error" class="alert alert-error hidden"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="cancel-appt">Cancel</button>
+          <button type="submit" class="btn btn-primary">Book Appointment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/appointments.js"></script>
+</body>
+</html>

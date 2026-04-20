@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patients — Hospital MS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-brand"><span class="brand-icon">🏥</span><span class="brand-name">HospitalMS</span></div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item"><span class="nav-icon">📊</span><span class="nav-label">Dashboard</span></a>
+      <a href="patients.html" class="nav-item active"><span class="nav-icon">👥</span><span class="nav-label">Patients</span></a>
+      <a href="doctors.html" class="nav-item"><span class="nav-icon">🩺</span><span class="nav-label">Doctors</span></a>
+      <a href="appointments.html" class="nav-item"><span class="nav-icon">📅</span><span class="nav-label">Appointments</span></a>
+      <a href="billing.html" class="nav-item"><span class="nav-icon">💳</span><span class="nav-label">Billing</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info" id="sidebar-user"></div>
+      <button class="btn btn-outline btn-sm" id="logout-btn">Sign Out</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="page-header">
+      <div>
+        <h1 class="page-title">Patients</h1>
+        <p class="page-subtitle">Manage all registered patients</p>
+      </div>
+      <button class="btn btn-primary" id="add-patient-btn">+ Add Patient</button>
+    </header>
+
+    <div class="card">
+      <div class="card-header">
+        <input type="text" id="search-input" class="search-input" placeholder="🔍  Search by name or phone…" />
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Name</th><th>DOB</th><th>Gender</th><th>Phone</th><th>Blood Type</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="patients-tbody">
+            <tr><td colspan="6" class="loading-cell">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add / Edit Patient Modal -->
+  <div class="modal-overlay hidden" id="patient-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Add Patient</h3>
+        <button class="modal-close" id="close-modal">✕</button>
+      </div>
+      <form id="patient-form" novalidate>
+        <input type="hidden" id="patient-id" />
+        <div class="form-row">
+          <div class="form-group"><label>First Name *</label><input type="text" id="p-first" required /></div>
+          <div class="form-group"><label>Last Name *</label><input type="text" id="p-last" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Date of Birth</label><input type="date" id="p-dob" /></div>
+          <div class="form-group">
+            <label>Gender</label>
+            <select id="p-gender">
+              <option value="">— Select —</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Phone</label><input type="text" id="p-phone" /></div>
+          <div class="form-group"><label>Blood Type</label><input type="text" id="p-blood" placeholder="A+, B-, O+" /></div>
+        </div>
+        <div class="form-group"><label>Address</label><textarea id="p-address" rows="2"></textarea></div>
+        <div class="form-group"><label>Emergency Contact</label><input type="text" id="p-emergency" /></div>
+        <div id="patient-form-error" class="alert alert-error hidden"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="cancel-patient">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-patient-btn">Save Patient</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/patients.js"></script>
+</body>
+</html>

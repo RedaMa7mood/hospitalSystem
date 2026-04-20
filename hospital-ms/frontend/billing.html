@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Billing — Hospital MS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-brand"><span class="brand-icon">🏥</span><span class="brand-name">HospitalMS</span></div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item"><span class="nav-icon">📊</span><span class="nav-label">Dashboard</span></a>
+      <a href="patients.html" class="nav-item"><span class="nav-icon">👥</span><span class="nav-label">Patients</span></a>
+      <a href="doctors.html" class="nav-item"><span class="nav-icon">🩺</span><span class="nav-label">Doctors</span></a>
+      <a href="appointments.html" class="nav-item"><span class="nav-icon">📅</span><span class="nav-label">Appointments</span></a>
+      <a href="billing.html" class="nav-item active"><span class="nav-icon">💳</span><span class="nav-label">Billing</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info" id="sidebar-user"></div>
+      <button class="btn btn-outline btn-sm" id="logout-btn">Sign Out</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="page-header">
+      <div>
+        <h1 class="page-title">Billing</h1>
+        <p class="page-subtitle">Manage patient invoices and payments</p>
+      </div>
+      <button class="btn btn-primary admin-only hidden" id="create-bill-btn">+ Create Bill</button>
+    </header>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th><th>Patient</th><th>Description</th>
+              <th>Amount</th><th>Status</th><th>Issued</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="bills-tbody">
+            <tr><td colspan="7" class="loading-cell">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Create Bill Modal -->
+  <div class="modal-overlay hidden" id="bill-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Create Bill</h3>
+        <button class="modal-close" id="close-bill-modal">✕</button>
+      </div>
+      <form id="bill-form" novalidate>
+        <div class="form-group">
+          <label>Patient *</label>
+          <select id="b-patient" required><option value="">— Select Patient —</option></select>
+        </div>
+        <div class="form-group"><label>Description *</label><input type="text" id="b-desc" placeholder="e.g. Consultation fee" required /></div>
+        <div class="form-group"><label>Amount ($) *</label><input type="number" id="b-amount" min="0" step="0.01" required /></div>
+        <div id="bill-form-error" class="alert alert-error hidden"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="cancel-bill">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Bill</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/billing.js"></script>
+</body>
+</html>
